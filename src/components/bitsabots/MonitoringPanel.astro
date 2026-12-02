@@ -1,112 +1,234 @@
 ---
 ---
+
 <script>
-  // Simulation Logic for Live Metrics
-  const updateMetrics = () => {
-    // Latency Simulation (random between 45ms and 120ms)
-    const latency = Math.floor(Math.random() * (120 - 45 + 1) + 45);
+  const METRICS_ENDPOINT = 'https://telemetry.pedrocarranza.com/';
+  const REFRESH_INTERVAL_MS = 60_000;
+
+  type NodeStatus = 'OPERATIONAL' | 'DEGRADED' | 'DOWN';
+
+  interface NodeMetric {
+    id: string;
+    status: NodeStatus;
+    latencyMs: number;
+  }
+
+  interface TelemetryResponse {
+    updatedAt: string;
+    nodes: NodeMetric[];
+    logs: string[];
+  }
+
+  let requestInFlight = false;
+
+  const isTelemetryResponse = (value: unknown): value is TelemetryResponse => {
+    if (!value || typeof value !== 'object') return false;
+
+    const data = value as Partial<TelemetryResponse>;
+    return (
+      typeof data.updatedAt === 'string' &&
+      Array.isArray(data.nodes) &&
+      data.nodes.every(
+        (node) =>
+          !!node &&
+          typeof node === 'object' &&
+          typeof node.id === 'string' &&
+          typeof node.latencyMs === 'number' &&
+          ['OPERATIONAL', 'DEGRADED', 'DOWN'].includes(node.status)
+      ) &&
+      Array.isArray(data.logs) &&
+      data.logs.every((log) => typeof log === 'string')
+    );
+  };
+
+  const setMetricErrorState = (message: string) => {
     const latencyEl = document.getElementById('metric-latency');
-    if (latencyEl) {
-        latencyEl.innerText = `${latency}ms`;
-        latencyEl.style.color = latency < 100 ? '#27ae60' : '#f1c40f'; // Green or Warning
-    }
-
-    // Success Rate Simulation (random between 98.5% and 99.9%)
-    const successRate = (Math.random() * (99.9 - 98.5) + 98.5).toFixed(2);
     const successEl = document.getElementById('metric-success');
-    if (successEl) successEl.innerText = `${successRate}%`;
-  };
-
-  // Live Logs Simulation
-  const logs = [
-    "[INFO] Checking QR payment gateway connectivity...",
-    "[INFO] Authorizing transaction TX-8892-ALPHA...",
-    "[SUCCESS] Gateway response: 200 OK (52ms)",
-    "[INFO] Syncing invoicing nodes...",
-    "[DEBUG] Heartbeat received from ATC-CORE.",
-    "[INFO] Validating merchant credentials...",
-    "[SUCCESS] Token refreshed for node BITS-04.",
-    "[WARN] High traffic detected in sector 7, scaling up..."
-  ];
-
-  const addLog = () => {
+    const connectionEl = document.getElementById('metric-connection');
+    const indicatorEl = document.getElementById('metric-indicator');
     const logContainer = document.getElementById('live-logs');
-    if (!logContainer) return;
-    
-    const randomLog = logs[Math.floor(Math.random() * logs.length)];
-    const timestamp = new Date().toISOString().split('T')[1].split('.')[0];
-    const logEntry = document.createElement('div');
-    logEntry.className = "text-xs text-brand-blue/80 font-technical mb-1";
-    logEntry.innerText = `> ${timestamp} ${randomLog}`;
-    
-    logContainer.prepend(logEntry);
-    
-    // Keep only last 10 logs
-    if (logContainer.children.length > 10 && logContainer.lastChild) {
-      logContainer.removeChild(logContainer.lastChild);
+
+    if (latencyEl) {
+      latencyEl.textContent = 'N/A';
+      latencyEl.style.color = '#ef4444';
+    }
+    if (successEl) {
+      successEl.textContent = 'OFFLINE';
+      successEl.style.color = '#ef4444';
+    }
+    if (connectionEl) {
+      connectionEl.textContent = 'DISCONNECTED';
+      connectionEl.style.color = '#ef4444';
+    }
+    if (indicatorEl) indicatorEl.style.backgroundColor = '#ef4444';
+
+    if (logContainer) {
+      const entry = document.createElement('div');
+      entry.className = 'text-xs text-red-400 font-technical mb-1';
+      entry.textContent = `> ${new Date().toISOString().slice(11, 19)} [ERROR] ${message}`;
+      logContainer.replaceChildren(entry);
     }
   };
 
-  // Start intervals
-  setInterval(updateMetrics, 2000);
-  setInterval(addLog, 1500);
+  const renderTelemetry = (data: TelemetryResponse) => {
+    if (data.nodes.length === 0) {
+      setMetricErrorState('Telemetry response contains no monitored nodes.');
+      return;
+    }
+
+    const operationalNodes = data.nodes.filter(
+      (node) => node.status === 'OPERATIONAL'
+    ).length;
+    const downNodes = data.nodes.filter((node) => node.status === 'DOWN').length;
+    const averageLatency = Math.round(
+      data.nodes.reduce((total, node) => total + node.latencyMs, 0) /
+        data.nodes.length
+    );
+    const availability = ((operationalNodes / data.nodes.length) * 100).toFixed(2);
+    const allOperational = operationalNodes === data.nodes.length;
+    const overallStatus = allOperational
+      ? 'CONNECTED'
+      : downNodes > 0
+        ? 'PARTIAL OUTAGE'
+        : 'DEGRADED';
+    const statusColor = allOperational
+      ? '#27ae60'
+      : downNodes > 0
+        ? '#ef4444'
+        : '#f1c40f';
+
+    const latencyEl = document.getElementById('metric-latency');
+    const successEl = document.getElementById('metric-success');
+    const connectionEl = document.getElementById('metric-connection');
+    const indicatorEl = document.getElementById('metric-indicator');
+    const uptimeEl = document.getElementById('metric-uptime');
+    const lastUpdatedEl = document.getElementById('metric-updated');
+
+    if (latencyEl) {
+      latencyEl.textContent = `${averageLatency}ms`;
+      latencyEl.style.color =
+        averageLatency < 200
+          ? '#27ae60'
+          : averageLatency < 800
+            ? '#f1c40f'
+            : '#ef4444';
+    }
+    if (successEl) {
+      successEl.textContent = `${availability}%`;
+      successEl.style.color = statusColor;
+    }
+    if (connectionEl) {
+      connectionEl.textContent = overallStatus;
+      connectionEl.style.color = statusColor;
+    }
+    if (indicatorEl) indicatorEl.style.backgroundColor = statusColor;
+    if (uptimeEl) uptimeEl.textContent = `${availability}%`;
+    if (lastUpdatedEl) {
+      const updatedAt = new Date(data.updatedAt);
+      lastUpdatedEl.textContent = Number.isNaN(updatedAt.getTime())
+        ? data.updatedAt
+        : updatedAt.toLocaleTimeString();
+    }
+
+    const logContainer = document.getElementById('live-logs');
+    if (logContainer) {
+      const entries = data.logs.slice(0, 10).map((log) => {
+        const entry = document.createElement('div');
+        entry.className =
+          log.includes('[ERROR]') || log.includes('[CRITICAL]')
+            ? 'text-xs text-red-400 font-technical mb-1'
+            : log.includes('[WARN]')
+              ? 'text-xs text-yellow-400 font-technical mb-1'
+              : 'text-xs text-brand-blue/80 font-technical mb-1';
+        entry.textContent = `> ${log}`;
+        return entry;
+      });
+      logContainer.replaceChildren(...entries);
+    }
+  };
+
+  const syncLiveMetrics = async () => {
+    if (requestInFlight) return;
+    requestInFlight = true;
+
+    try {
+      const response = await fetch(METRICS_ENDPOINT, {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+      });
+      if (!response.ok) {
+        throw new Error(`Telemetry API returned HTTP ${response.status}`);
+      }
+
+      const data: unknown = await response.json();
+      if (!isTelemetryResponse(data)) {
+        throw new Error('Telemetry API returned an invalid response');
+      }
+
+      renderTelemetry(data);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'Unknown error';
+      setMetricErrorState(`Telemetry stream unreachable: ${detail}`);
+    } finally {
+      requestInFlight = false;
+    }
+  };
+
+  void syncLiveMetrics();
+  window.setInterval(() => void syncLiveMetrics(), REFRESH_INTERVAL_MS);
 </script>
 
 <div class="bg-background-dark_main border border-primary/30 rounded-sm p-6 shadow-lg shadow-primary/10 max-w-4xl mx-auto">
-  <!-- Header -->
-  <div class="flex justify-between items-center mb-8 border-b border-primary/20 pb-4">
+  <div class="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mb-8 border-b border-primary/20 pb-4">
     <h2 class="font-orbitron text-2xl text-primary tracking-wider uppercase">
       <span class="text-brand-bitsabots mr-2">●</span> BitsaBots System Status
     </h2>
     <div class="flex items-center space-x-4">
       <div class="text-xs font-technical text-gray-400">
-        REGION: <span class="text-white">US-EAST-1</span>
+        REGION: <span class="text-white">CLOUDFLARE EDGE</span>
       </div>
       <div class="text-xs font-technical text-gray-400">
-        UPTIME: <span class="text-status-success">99.99%</span>
+        NODES ONLINE: <span id="metric-uptime" class="text-status-success">—</span>
       </div>
     </div>
   </div>
 
-  <!-- Metrics Grid -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-    <!-- API Latency -->
     <div class="bg-background-dark_terminal border-l-2 border-primary p-4 rounded-sm relative overflow-hidden group">
       <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary/10 to-transparent"></div>
       <p class="text-xs font-technical text-gray-400 uppercase tracking-widest mb-1">API Latency</p>
-      <p id="metric-latency" class="font-orbitron text-3xl text-status-success">48ms</p>
+      <p id="metric-latency" class="font-orbitron text-3xl text-gray-400">—</p>
       <div class="mt-2 w-full bg-gray-800 h-1 rounded-full overflow-hidden">
         <div class="bg-primary h-full w-1/3 animate-pulse"></div>
       </div>
     </div>
 
-    <!-- Core Connection -->
     <div class="bg-background-dark_terminal border-l-2 border-brand-bitsabots p-4 rounded-sm relative overflow-hidden">
       <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-brand-bitsabots/10 to-transparent"></div>
-      <p class="text-xs font-technical text-gray-400 uppercase tracking-widest mb-1">Core Payment</p>
+      <p class="text-xs font-technical text-gray-400 uppercase tracking-widest mb-1">Core Connection</p>
       <div class="flex items-center space-x-2">
-        <span class="font-orbitron text-xl text-white">CONNECTED</span>
-        <span class="h-2 w-2 rounded-full bg-status-success animate-[ping_2s_ease-in-out_infinite]"></span>
+        <span id="metric-connection" class="font-orbitron text-xl text-gray-400">CONNECTING</span>
+        <span id="metric-indicator" class="h-2 w-2 rounded-full bg-gray-500 animate-[ping_2s_ease-in-out_infinite]"></span>
       </div>
-      <p class="text-xs text-gray-500 mt-2 font-technical">Protocol: TLS 1.3 / ATC-SECURE</p>
+      <p class="text-xs text-gray-500 mt-2 font-technical">
+        Last check: <span id="metric-updated">—</span>
+      </p>
     </div>
 
-    <!-- Transaction Success -->
     <div class="bg-background-dark_terminal border-l-2 border-brand-orange p-4 rounded-sm relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-brand-orange/10 to-transparent"></div>
-        <p class="text-xs font-technical text-gray-400 uppercase tracking-widest mb-1">QR Success Rate</p>
-        <p id="metric-success" class="font-orbitron text-3xl text-brand-orange">99.8%</p>
-        <div class="mt-2 flex space-x-1">
-            <div class="h-1 w-1 bg-brand-orange rounded-full opacity-20"></div>
-            <div class="h-1 w-1 bg-brand-orange rounded-full opacity-40"></div>
-            <div class="h-1 w-1 bg-brand-orange rounded-full opacity-60"></div>
-            <div class="h-1 w-1 bg-brand-orange rounded-full opacity-80"></div>
-            <div class="h-1 w-1 bg-brand-orange rounded-full opacity-100"></div>
-        </div>
+      <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-brand-orange/10 to-transparent"></div>
+      <p class="text-xs font-technical text-gray-400 uppercase tracking-widest mb-1">Node Availability</p>
+      <p id="metric-success" class="font-orbitron text-3xl text-gray-400">—</p>
+      <div class="mt-2 flex space-x-1">
+        <div class="h-1 w-1 bg-brand-orange rounded-full opacity-20"></div>
+        <div class="h-1 w-1 bg-brand-orange rounded-full opacity-40"></div>
+        <div class="h-1 w-1 bg-brand-orange rounded-full opacity-60"></div>
+        <div class="h-1 w-1 bg-brand-orange rounded-full opacity-80"></div>
+        <div class="h-1 w-1 bg-brand-orange rounded-full opacity-100"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Live Logs Terminal -->
   <div class="bg-background-dark_terminal border border-primary/20 rounded-sm p-4 font-technical">
     <div class="flex justify-between items-center mb-2 border-b border-gray-800 pb-2">
       <span class="text-xs text-primary uppercase tracking-widest">>> Live Event Stream</span>
@@ -117,7 +239,7 @@
       </span>
     </div>
     <div id="live-logs" class="h-32 overflow-hidden flex flex-col justify-end">
-      <div class="text-xs text-brand-blue/60 mb-1">> Initializing monitoring subsystem...</div>
+      <div class="text-xs text-brand-blue/60 mb-1">> Connecting to live telemetry...</div>
     </div>
   </div>
 </div>
