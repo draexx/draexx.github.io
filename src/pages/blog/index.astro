@@ -12,24 +12,24 @@ const posts = allPosts.sort(
 );
 ---
 <Layout title="De Bits A Bots | Pedro Carranza" description="Software, datos y automatización para la vida real.">
-  <section class="bg-[#0a1e2b] min-h-screen pt-32 pb-20 px-6">
+  <section class="bg-bg-dark min-h-screen pt-32 pb-20 px-6">
     <div class="max-w-5xl mx-auto"> <header class="mb-20 flex flex-col md:flex-row items-center gap-10">
-        <div class="relative group flex-shrink-0">
-          <div class="absolute inset-0 bg-[#2a99c9]/15 blur-2xl rounded-full"></div>
-          <div class="relative w-24 h-24 md:w-32 md:h-32 bg-[#0e3146]/60 border border-[#2a99c9]/30 rounded-2xl p-4 flex items-center justify-center shadow-xl">
-             <img src="/icon-brain.svg" alt="Logo De Bits a Bots" class="w-full h-full object-contain" />
+        <div class="relative group shrink-0">
+          <div class="absolute inset-0 bg-bits/15 blur-2xl rounded-full"></div>
+          <div class="relative w-24 h-24 md:w-32 md:h-32 bg-[#0e3146]/60 border border-bits/30 rounded-2xl p-4 flex items-center justify-center shadow-xl">
+            <img src="/icon-brain.svg" alt="Logo De Bits a Bots" class="w-full h-full object-contain" />
           </div>
         </div>
 
         <div>
           <div class="flex items-center gap-3 mb-6">
-            <span class="h-[1px] w-12 bg-[#2a99c9]"></span>
-            <span class="font-['Fira+Code'] text-[#2a99c9] text-[10px] uppercase tracking-[0.4em]">Insights & Deployments</span>
+            <span class="h-px w-12 bg-bits"></span>
+            <span class="font-['Fira+Code'] text-bits text-[10px] uppercase tracking-[0.4em]">Insights & Deployments</span>
           </div>
           <h1 class="font-['Orbitron'] text-5xl md:text-7xl font-black text-white leading-none uppercase">
-            DE <span class="text-[#2a99c9]">BITS</span> A <span class="text-[#e9691e]">BOTS</span>
+            DE <span class="text-bits">BITS</span> A <span class="text-bots">BOTS</span>
           </h1>
-          <p class="mt-8 text-xl text-slate-300 font-['Inter'] font-light max-w-2xl leading-relaxed border-l-2 border-[#e9691e]/30 pl-6">
+          <p class="mt-8 text-xl text-slate-300 font-['Inter'] font-light max-w-2xl leading-relaxed border-l-2 border-bots/30 pl-6">
             Software, datos y automatización para la <span class="text-white font-semibold">vida real.</span>
           </p>
         </div>
@@ -39,17 +39,17 @@ const posts = allPosts.sort(
         {posts.length > 0 ? (
           posts.map((post) => (
             <article class="group relative">
-              <a href={`/blog/${post.id}`} class="block p-6 md:p-8 bg-[#0e3146]/20 border border-white/5 rounded-2xl hover:bg-[#0e3146]/40 hover:border-[#2a99c9]/30 transition-all duration-500">
+              <a href={`/blog/${post.id}`} class="block p-6 md:p-8 bg-[#0e3146]/20 border border-white/5 rounded-2xl hover:bg-[#0e3146]/40 hover:border-bits/30 transition-all duration-500">
                 <div class="flex flex-col md:flex-row gap-8 items-center">
-                  
+
                   {post.data.heroImage && (
-                    <div class="w-full md:w-56 h-36 flex-shrink-0 overflow-hidden rounded-xl border border-white/10">
-                      <Image 
-                        src={post.data.heroImage} 
-                        alt={post.data.title} 
-                        width={400} 
-                        height={250} 
-                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    <div class="w-full md:w-56 h-36 shrink-0 overflow-hidden rounded-xl border border-white/10">
+                      <Image
+                        src={post.data.heroImage}
+                        alt={post.data.title}
+                        width={400}
+                        height={250}
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       />
                     </div>
                   )}
@@ -60,12 +60,12 @@ const posts = allPosts.sort(
                         {post.data.pubDate.toLocaleDateString('es-ES', { month: 'short', day: '2-digit', year: 'numeric' })}
                       </time>
                       <span class="w-1 h-1 bg-slate-700 rounded-full"></span>
-                      <span class="text-[9px] text-[#2a99c9] font-['Orbitron'] tracking-widest uppercase border border-[#2a99c9]/30 px-2 py-0.5 rounded">
+                      <span class="text-[9px] text-bits font-['Orbitron'] tracking-widest uppercase border border-bits/30 px-2 py-0.5 rounded">
                         {post.data.tags?.[0] || 'Core'}
                       </span>
                     </div>
 
-                    <h2 class="text-2xl md:text-3xl font-['Orbitron'] text-white group-hover:text-[#2a99c9] transition-colors leading-tight">
+                    <h2 class="text-2xl md:text-3xl font-['Orbitron'] text-white group-hover:text-bits transition-colors leading-tight">
                       {post.data.title}
                     </h2>
 
@@ -73,7 +73,7 @@ const posts = allPosts.sort(
                       {post.data.description}
                     </p>
 
-                    <div class="flex items-center text-[#e9691e] font-['Orbitron'] text-[10px] font-bold tracking-widest group-hover:translate-x-2 transition-transform md:hidden lg:flex">
+                    <div class="flex items-center text-bots font-['Orbitron'] text-[10px] font-bold tracking-widest group-hover:translate-x-2 transition-transform md:hidden lg:flex">
                       INICIAR PROTOCOLO <span class="ml-2 text-lg">→</span>
                     </div>
                   </div>
@@ -87,7 +87,7 @@ const posts = allPosts.sort(
           </div>
         )}
       </div>
-      
+
       <div class="mt-24">
         <Newsletter tipo="blog" />
       </div>
