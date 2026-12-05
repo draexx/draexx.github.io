@@ -86,20 +86,20 @@ const latestInsights = posts.slice(0, 3);
     <section class="py-10 bg-white relative">
     <div class="max-w-4xl mx-auto px-6 -mt-24 relative z-20">
         <div class="bg-white rounded-3xl p-10 shadow-[0_30px_60px_rgba(10,30,43,0.12)] border border-slate-100 overflow-hidden relative">
-        
+
     <div class="absolute top-0 right-0 w-[55%] h-full opacity-[0.07] pointer-events-none z-0">
     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <defs>
         <pattern id="grid-pattern" width="100" height="100" patternUnits="userSpaceOnUse">
             <path d="M0 50 L50 0 M50 100 L100 50 M25 25 L75 75" stroke="#2a99c9" stroke-width="0.5" fill="none" />
             <path d="M0 0 L100 100 M100 0 L0 100" stroke="#0e3146" stroke-width="0.2" fill="none" opacity="0.5" />
-            
+
             <circle cx="50" cy="50" r="1.5" fill="#e9691e" />
             <circle cx="0" cy="0" r="1" fill="#2a99c9" />
             <circle cx="100" cy="100" r="1" fill="#2a99c9" />
         </pattern>
-        
- <mask id="fade-mask">
+
+        <mask id="fade-mask">
             <rect width="100%" height="100%" fill="url(#fade-grad)" />
             <linearGradient id="fade-grad" x1="1" y1="0" x2="0" y2="0">
             <stop offset="0%" stop-color="white" stop-opacity="1" />
@@ -113,19 +113,19 @@ const latestInsights = posts.slice(0, 3);
     </div>
 
         <div class="flex flex-col md:flex-row items-center gap-10 relative z-10">
-            <div class="hidden md:block w-[3px] bg-gradient-to-b from-[#2a99c9] via-[#e9691e] to-transparent self-stretch rounded-full"></div>
-            
+            <div class="hidden md:block w-0.75 bg-linear-to-b from-bits via-bots to-transparent self-stretch rounded-full"></div>
+
             <div class="flex-1">
-            <div class="inline-flex items-center gap-2 text-[#2a99c9] font-['Orbitron'] text-[10px] tracking-[0.4em] mb-6 uppercase font-bold">
+            <div class="inline-flex items-center gap-2 text-bits font-['Orbitron'] text-[10px] tracking-[0.4em] mb-6 uppercase font-bold">
                 <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e9691e] opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#e9691e]"></span>
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bots opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-bots"></span>
                 </span>
                 Engineering Authority
             </div>
-            
+
             <h2 class="font-['Orbitron'] text-2xl md:text-4xl text-[#0e3146] mb-6 leading-tight tracking-tight">
-                Ingeniero de Sistemas <br/> 
+                Ingeniero de Sistemas <br/>
                 <span class="text-slate-400 font-light italic text-xl md:text-2xl">& Docente Universitario</span>
             </h2>
             <p class="font-['Inter'] text-slate-600 text-lg leading-relaxed mb-8">
@@ -136,12 +136,12 @@ const latestInsights = posts.slice(0, 3);
             </p> -->
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="group flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:bg-white hover:border-[#2a99c9]/30 transition-all">
-                <div class="text-[#2a99c9] font-bold">01</div>
+                <div class="group flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:bg-white hover:border-bits/30 transition-all">
+                <div class="text-bits font-bold">01</div>
                 <span class="font-['Inter'] text-sm font-medium text-slate-700 uppercase tracking-wider">Maestría en IA & Data Science</span>
                 </div>
-                <div class="group flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:bg-white hover:border-[#e9691e]/30 transition-all">
-                <div class="text-[#e9691e] font-bold">02</div>
+                <div class="group flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:bg-white hover:border-bots/30 transition-all">
+                <div class="text-bots font-bold">02</div>
                 <span class="font-['Inter'] text-sm font-medium text-slate-700 uppercase tracking-wider">Líder de Software Libre</span>
                 </div>
             </div>
@@ -153,7 +153,7 @@ const latestInsights = posts.slice(0, 3);
 
     <section id="expertise" class="py-24 bg-[#0e3146] relative overflow-hidden">
     
-    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" 
+    <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
         style="background-image: radial-gradient(#2a99c9 1px, transparent 1px); background-size: 30px 30px;">
     </div>
 
@@ -161,73 +161,73 @@ const latestInsights = posts.slice(0, 3);
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
         <div>
             <h2 class="font-['Orbitron'] text-3xl md:text-5xl text-white mb-4">
-            MY <span class="text-[#2a99c9]">EXPERTISE</span>
+            MY <span class="text-bits">EXPERTISE</span>
             </h2>
             <p class="text-slate-400 font-['Inter'] max-w-xl">
             Soluciones de ingeniería diseñadas para cerrar la brecha entre la infraestructura robusta y la inteligencia artificial avanzada.
             </p>
         </div>
-        <div class="text-[#e9691e] font-['Orbitron'] text-xs tracking-[0.3em] hidden md:block border-b border-[#e9691e]/30 pb-2">
+        <div class="text-bots font-['Orbitron'] text-xs tracking-[0.3em] hidden md:block border-b border-bots/30 pb-2">
             ESTRATEGIA & EJECUCIÓN
         </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <div class="group relative p-8 rounded-xl border border-white/5 bg-white/[0.02] hover:border-[#2a99c9]/50 transition-all duration-500 overflow-hidden">
-            <div class="absolute -right-4 -bottom-4 text-8xl font-black text-white/[0.02] group-hover:text-[#2a99c9]/5 transition-all">01</div>
-            
-            <div class="w-12 h-12 rounded-lg bg-[#2a99c9]/10 flex items-center justify-center mb-8 border border-[#2a99c9]/20">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#2a99c9]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+        <div class="group relative p-8 rounded-xl border border-white/5 bg-white/2 hover:border-bits/50 transition-all duration-500 overflow-hidden">
+            <div class="absolute -right-4 -bottom-4 text-8xl font-black text-white/2 group-hover:text-bits/5 transition-all">01</div>
+
+            <div class="w-12 h-12 rounded-lg bg-bits/10 flex items-center justify-center mb-8 border border-bits/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-bits" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
             </div>
-            
+
             <h3 class="font-['Orbitron'] text-lg text-white mb-4 uppercase tracking-wider">Legacy Modernization</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-6 font-['Inter']">
             Migración y refactorización de sistemas críticos. Convertimos la deuda técnica en activos digitales escalables y seguros.
             </p>
             <div class="flex flex-wrap gap-2">
-            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-[#2a99c9]/30 text-[#2a99c9] rounded">Cloud Native</span>
-            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-[#2a99c9]/30 text-[#2a99c9] rounded">Microservices</span>
+            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-bits/30 text-bits rounded">Cloud Native</span>
+            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-bits/30 text-bits rounded">Microservices</span>
             </div>
         </div>
 
-        <div class="group relative p-8 rounded-xl border border-[#e9691e]/40 bg-[#e9691e]/5 hover:bg-[#e9691e]/10 transition-all duration-500 shadow-[0_0_30px_rgba(233,105,30,0.05)]">
-            <div class="absolute -right-4 -bottom-4 text-8xl font-black text-white/[0.02] group-hover:text-[#e9691e]/5 transition-all">02</div>
-            
-            <div class="w-12 h-12 rounded-lg bg-[#e9691e]/10 flex items-center justify-center mb-8 border border-[#e9691e]/20">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#e9691e]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="group relative p-8 rounded-xl border border-bots/40 bg-bots/5 hover:bg-bots/10 transition-all duration-500 shadow-[0_0_30px_rgba(233,105,30,0.05)]">
+            <div class="absolute -right-4 -bottom-4 text-8xl font-black text-white/2 group-hover:text-bots/5 transition-all">02</div>
+
+            <div class="w-12 h-12 rounded-lg bg-bots/10 flex items-center justify-center mb-8 border border-bots/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-bots" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
             </div>
-            
+
             <h3 class="font-['Orbitron'] text-lg text-white mb-4 uppercase tracking-wider">AI & Automation</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-6 font-['Inter']">
             Integración de LLMs y Agentes de IA en procesos operativos. Automatización real con enfoque en ROI y eficiencia.
             </p>
             <div class="flex flex-wrap gap-2">
-            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-[#e9691e]/30 text-[#e9691e] rounded font-bold">RAG Systems</span>
-            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-[#e9691e]/30 text-[#e9691e] rounded font-bold">LLM Ops</span>
+            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-bots/30 text-bots rounded font-bold">RAG Systems</span>
+            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-bots/30 text-bots rounded font-bold">LLM Ops</span>
             </div>
         </div>
 
-        <div class="group relative p-8 rounded-xl border border-white/5 bg-white/[0.02] hover:border-[#2a99c9]/50 transition-all duration-500">
-            <div class="absolute -right-4 -bottom-4 text-8xl font-black text-white/[0.02] group-hover:text-[#2a99c9]/5 transition-all">03</div>
-            
-            <div class="w-12 h-12 rounded-lg bg-[#2a99c9]/10 flex items-center justify-center mb-8 border border-[#2a99c9]/20">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#2a99c9]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="group relative p-8 rounded-xl border border-white/5 bg-white/2 hover:border-bits/50 transition-all duration-500">
+            <div class="absolute -right-4 -bottom-4 text-8xl font-black text-white/2 group-hover:text-bits/5 transition-all">03</div>
+
+            <div class="w-12 h-12 rounded-lg bg-bits/10 flex items-center justify-center mb-8 border border-bits/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-bits" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             </div>
-            
+
             <h3 class="font-['Orbitron'] text-lg text-white mb-4 uppercase tracking-wider">Systems Architecture</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-6 font-['Inter']">
             Diseño de infraestructuras distribuidas y arquitecturas de datos de alto rendimiento para el mundo moderno.
             </p>
             <div class="flex flex-wrap gap-2">
-            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-[#2a99c9]/30 text-[#2a99c9] rounded">High Availability</span>
-            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-[#2a99c9]/30 text-[#2a99c9] rounded">Scalability</span>
+            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-bits/30 text-bits rounded">High Availability</span>
+            <span class="px-2 py-1 text-[9px] font-['Orbitron'] border border-bits/30 text-bits rounded">Scalability</span>
             </div>
         </div>
 
@@ -238,23 +238,23 @@ const latestInsights = posts.slice(0, 3);
     <section class="py-24 bg-white relative overflow-hidden">
       <div class="container mx-auto px-6 relative z-10">
         <div class="flex flex-col lg:flex-row items-center gap-16">
-          
+
           <div class="lg:w-1/2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#e9691e]/20 bg-[#e9691e]/5 mb-6">
-              <span class="font-['Orbitron'] text-[10px] tracking-widest text-[#e9691e] uppercase">Metodología de Integración</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-bots/20 bg-bots/5 mb-6">
+              <span class="font-['Orbitron'] text-[10px] tracking-widest text-bots uppercase">Metodología de Integración</span>
             </div>
-            
+
             <h2 class="font-['Orbitron'] text-3xl md:text-5xl text-[#0e3146] mb-8 leading-tight">
-              CONECTANDO <br/> EL <span class="text-[#2a99c9]">LEGACY</span> CON LA <span class="text-[#e9691e]">IA</span>
+              CONECTANDO <br/> EL <span class="text-bits">LEGACY</span> CON LA <span class="text-bots">IA</span>
             </h2>
-            
+
             <div class="space-y-6 text-slate-600 font-['Inter'] leading-relaxed">
               <p>
                 No se trata solo de implementar un Chatbot. Mi enfoque se centra en crear un <strong>puente tecnológico</strong> donde tus sistemas actuales alimentan modelos de inteligencia avanzada.
               </p>
-              
+
               <div class="flex gap-4">
-                <div class="flex-shrink-0 w-1 bg-[#2a99c9] rounded-full"></div>
+                <div class="shrink-0 w-1 bg-bits rounded-full"></div>
                 <p class="italic text-sm">
                   "La verdadera transformación ocurre cuando la IA deja de ser un experimento y se convierte en una capa de ejecución en tu arquitectura central."
                 </p>
@@ -266,7 +266,7 @@ const latestInsights = posts.slice(0, 3);
             </div>
 
             <div class="mt-10">
-              <a href="/contacto" class="inline-flex items-center gap-3 text-[#0e3146] font-['Orbitron'] font-bold text-sm hover:text-[#e9691e] transition-colors group">
+              <a href="/contacto" class="inline-flex items-center gap-3 text-[#0e3146] font-['Orbitron'] font-bold text-sm hover:text-bots transition-colors group">
                 DISCUTIR TU CASO DE USO
                 <span class="group-hover:translate-x-2 transition-transform">→</span>
               </a>
@@ -278,26 +278,26 @@ const latestInsights = posts.slice(0, 3);
               <svg viewBox="0 0 400 300" class="w-full h-auto relative z-10">
                 <rect x="50" y="220" width="100" height="40" rx="4" fill="#2a99c9" opacity="0.8" />
                 <text x="100" y="245" font-family="Orbitron" font-size="10" fill="white" text-anchor="middle">DATOS BITS</text>
-                
+
                 <path d="M150 240 Q200 240 200 150" stroke="#2a99c9" fill="none" stroke-dasharray="4" class="animate-[dash_2s_linear_infinite]" />
-                
+
                 <circle cx="200" cy="150" r="40" fill="none" stroke="#e9691e" stroke-width="2" />
                 <circle cx="200" cy="150" r="30" fill="#e9691e" opacity="0.2">
                     <animate attributeName="r" values="30;35;30" dur="3s" repeatCount="indefinite" />
                 </circle>
                 <text x="200" y="155" font-family="Orbitron" font-size="12" fill="#e9691e" text-anchor="middle" font-weight="bold">IA CORE</text>
-                
+
                 <rect x="250" y="40" width="100" height="40" rx="4" fill="#e9691e" />
                 <text x="300" y="65" font-family="Orbitron" font-size="10" fill="white" text-anchor="middle">BOT AGENTE</text>
-                
+
                 <path d="M200 110 Q200 60 250 60" stroke="#e9691e" fill="none" stroke-dasharray="4" />
               </svg>
-              
+
               <div class="absolute top-4 right-4 font-['Orbitron'] text-[8px] text-white/20 tracking-[0.5em] uppercase">
                 Neural Bridge v1.0
               </div>
             </div>
-            
+
             <div class="absolute -bottom-6 -left-6 bg-white shadow-xl p-4 rounded-xl border border-slate-100 hidden md:block animate-bounce-slow">
                 <div class="flex items-center gap-3">
                     <div class="w-3 h-3 bg-green-500 rounded-full"></div>
@@ -312,7 +312,7 @@ const latestInsights = posts.slice(0, 3);
 
     <section id="insights" class="py-20 bg-white">
       <div class="container mx-auto px-6">
-        <div class="inline-block border-l-4 border-[#e9691e] pl-4 mb-12">
+        <div class="inline-block border-l-4 border-bots pl-4 mb-12">
           <h2 class="font-['Orbitron'] text-3xl text-[#0e3146]">INSIGHTS</h2>
           <p class="text-slate-500 font-['Inter'] text-sm uppercase tracking-[0.3em]">De Bits a Bots: El Blog</p>
         </div>
@@ -326,29 +326,29 @@ const latestInsights = posts.slice(0, 3);
                       /* IMPORTANTE: Usamos .src porque ahora heroImage es un objeto.
                         También añadimos un filtro de brillo para que se vea más pro.
                       */
-                      <Image 
-                        src={post.data.heroImage} 
-                        alt={post.data.title} 
+                      <Image
+                        src={post.data.heroImage}
+                        alt={post.data.title}
                         width={400}
                         height={225}
-                        class="object-cover w-full h-full group-hover:scale-110 group-hover:brightness-110 transition-all duration-500" 
+                        class="object-cover w-full h-full group-hover:scale-110 group-hover:brightness-110 transition-all duration-500"
                       />
                   ) : (
                       /* Fallback geek si el post no tiene imagen */
                       <div class="absolute inset-0 bg-[#0e3146] flex items-center justify-center opacity-10 group-hover:opacity-20 transition-opacity">
-                        <svg class="w-12 h-12 text-[#2a99c9]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-12 h-12 text-bits" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path d="M12 6V12m0 0v6m0-6h6m-6 0H6" stroke-width="1" />
                         </svg>
                       </div>
                   )}
                   </div>
-                  
+
                   <div class="space-y-2">
                       <div class="flex items-center gap-2">
-                        <span class="w-8 h-[1px] bg-[#e9691e]"></span>
-                        <span class="text-[9px] font-['Orbitron'] text-[#e9691e] tracking-widest uppercase">Insight</span>
+                        <span class="w-8 h-px bg-bots"></span>
+                        <span class="text-[9px] font-['Orbitron'] text-bots tracking-widest uppercase">Insight</span>
                       </div>
-                      <h4 class="font-['Orbitron'] text-sm text-[#0e3146] group-hover:text-[#2a99c9] transition-colors leading-tight uppercase font-bold">
+                      <h4 class="font-['Orbitron'] text-sm text-[#0e3146] group-hover:text-bits transition-colors leading-tight uppercase font-bold">
                           {post.data.title}
                       </h4>
                       <p class="text-slate-500 text-[11px] font-['Inter'] leading-relaxed line-clamp-2">
@@ -363,15 +363,15 @@ const latestInsights = posts.slice(0, 3);
     </section>
 
     <section id="lab" class="py-24 bg-[#f1f5f9]/50 relative overflow-hidden">
-      <div class="absolute inset-0 opacity-[0.4] pointer-events-none" 
+      <div class="absolute inset-0 opacity-[0.4] pointer-events-none"
           style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px;">
       </div>
 
       <div class="max-w-6xl mx-auto px-6 relative z-10">
         <div class="mb-8 flex items-end justify-between gap-4">
           <div>
-            <h2 class="font-['Orbitron'] text-3xl font-bold text-[#0e3146] uppercase">The <span class="text-[#2a99c9]">Lab</span></h2>
-            <div class="w-12 h-1 bg-[#e9691e] mt-2"></div>
+            <h2 class="font-['Orbitron'] text-3xl font-bold text-[#0e3146] uppercase">The <span class="text-bits">Lab</span></h2>
+            <div class="w-12 h-1 bg-bots mt-2"></div>
           </div>
           <div class="flex items-center gap-2">
             <span class="font-['Orbitron'] text-[10px] text-slate-400 tracking-[0.3em] uppercase hidden md:block mr-4">Selected Projects</span>
@@ -379,28 +379,28 @@ const latestInsights = posts.slice(0, 3);
               type="button"
               id="lab-carousel-prev"
               aria-label="Proyecto anterior"
-              class="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-[#0e3146] transition hover:border-[#2a99c9] hover:text-[#2a99c9]"
+              class="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-[#0e3146] transition hover:border-bits hover:text-bits"
             >←</button>
             <button
               type="button"
               id="lab-carousel-next"
               aria-label="Proyecto siguiente"
-              class="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-[#0e3146] transition hover:border-[#2a99c9] hover:text-[#2a99c9]"
+              class="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-[#0e3146] transition hover:border-bits hover:text-bits"
             >→</button>
           </div>
         </div>
 
         <div
           id="lab-carousel"
-          class="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 [scrollbar-width:thin] [scrollbar-color:#2a99c9_transparent]"
+          class="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 scrollbar-thin [scrollbar-color:#2a99c9_transparent]"
         >
           {projects.map(p => (
-            <article class="flex min-h-[360px] w-[88%] shrink-0 snap-start flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-xl sm:w-[70%] lg:w-[calc(33.333%-1rem)]">
+            <article class="flex min-h-90 w-[88%] shrink-0 snap-start flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-xl sm:w-[70%] lg:w-[calc(33.333%-1rem)]">
               <div class="mb-6 flex items-center justify-between">
-                <span class="font-['Fira+Code'] text-[10px] text-[#2a99c9]">THE_LAB / PRODUCT</span>
-                <span class="size-2 rounded-full bg-[#e9691e]"></span>
+                <span class="font-['Fira+Code'] text-[10px] text-bits">THE_LAB / PRODUCT</span>
+                <span class="size-2 rounded-full bg-bots"></span>
               </div>
-              <h3 class="font-['Orbitron'] text-xl font-bold text-[#0e3146] mb-4 uppercase group-hover:text-[#2a99c9]">{p.title}</h3>
+              <h3 class="font-['Orbitron'] text-xl font-bold text-[#0e3146] mb-4 uppercase group-hover:text-bits">{p.title}</h3>
               <p class="font-['Inter'] text-sm leading-6 text-slate-600 mb-6">{p.description}</p>
 
               <div class="flex flex-wrap gap-2 mb-8">
@@ -411,7 +411,7 @@ const latestInsights = posts.slice(0, 3);
                 href={p.link}
                 target={p.external ? "_blank" : undefined}
                 rel={p.external ? "noopener noreferrer" : undefined}
-                class="mt-auto inline-flex items-center text-[#e9691e] font-['Orbitron'] text-[10px] font-bold tracking-widest uppercase hover:gap-3 transition-all"
+                class="mt-auto inline-flex items-center text-bots font-['Orbitron'] text-[10px] font-bold tracking-widest uppercase hover:gap-3 transition-all"
               >
                 {p.action} <span class="ml-2">→</span>
               </a>
@@ -426,7 +426,7 @@ const latestInsights = posts.slice(0, 3);
         <div class="bg-[#0e3146] rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
 
           <div class="p-10 md:w-2/5 bg-[#0e3146] border-r border-white/5">
-            <h2 class="font-['Orbitron'] text-2xl text-white mb-6 uppercase tracking-tighter">Direct<span class="text-[#e9691e]">Line</span></h2>
+            <h2 class="font-['Orbitron'] text-2xl text-white mb-6 uppercase tracking-tighter">Direct<span class="text-bots">Line</span></h2>
             <p class="text-[9px] font-['Fira+Code'] text-slate-500 uppercase mb-2">
               <span class="text-green-500">●</span> System_Status: Ready_to_Process
             </p>
@@ -436,45 +436,45 @@ const latestInsights = posts.slice(0, 3);
 
             <ul class="space-y-6">
               <li class="flex items-center gap-4 group cursor-pointer" id="contact-email-trigger">
-                <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-[#2a99c9]/20 transition-colors">
-                  <svg class="w-5 h-5 text-[#2a99c9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-bits/20 transition-colors">
+                  <svg class="w-5 h-5 text-bits" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                   </svg>
                 </div>
                 <div class="flex flex-col">
-                  <span id="contact-email-text" class="text-xs font-['Orbitron'] text-white group-hover:text-[#2a99c9] transition-colors">
+                  <span id="contact-email-text" class="text-xs font-['Orbitron'] text-white group-hover:text-bits transition-colors">
                     Cargando_Enlace...
                   </span>
-                  <span id="contact-email-status" class="text-[8px] font-['Fira+Code'] text-[#e9691e] opacity-0 transition-opacity uppercase">
+                  <span id="contact-email-status" class="text-[8px] font-['Fira+Code'] text-bots opacity-0 transition-opacity uppercase">
                     Copiado al portapapeles
                   </span>
                 </div>
               </li>
               <li class="flex items-center gap-4 group">
-                <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-[#e9691e]/20 transition-colors">
-                  <svg class="w-5 h-5 text-[#e9691e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-bots/20 transition-colors">
+                  <svg class="w-5 h-5 text-bots" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </div>
                 <span class="text-xs font-['Orbitron'] text-white">LinkedIn / @pedrocarranza</span>
               </li>
             </ul>
           </div>
 
-          <div class="p-10 md:w-3/5 bg-[#0a1e2b]">
-            
+          <div class="p-10 md:w-3/5 bg-bg-dark">
+
             <form id="contact-form" action="https://www.geekeando.net/api/contact" method="POST" class="space-y-4">
               <div>
-                <label class="block font-['Orbitron'] text-[10px] text-[#2a99c9] mb-2 uppercase tracking-widest">_Nombre_Completo</label>
-                <input type="text" name="name" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white font-['Inter'] text-sm focus:border-[#2a99c9] outline-none transition-all" placeholder="Escribe aquí..." />
+                <label class="block font-['Orbitron'] text-[10px] text-bits mb-2 uppercase tracking-widest">_Nombre_Completo</label>
+                <input type="text" name="name" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white font-['Inter'] text-sm focus:border-bits outline-none transition-all" placeholder="Escribe aquí..." />
               </div>
               <div>
-                <label class="block font-['Orbitron'] text-[10px] text-[#2a99c9] mb-2 uppercase tracking-widest">_Email_Corporativo</label>
-                <input type="email" name="email" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white font-['Inter'] text-sm focus:border-[#2a99c9] outline-none transition-all" />
+                <label class="block font-['Orbitron'] text-[10px] text-bits mb-2 uppercase tracking-widest">_Email_Corporativo</label>
+                <input type="email" name="email" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white font-['Inter'] text-sm focus:border-bits outline-none transition-all" />
               </div>
               <div>
-                <label class="block font-['Orbitron'] text-[10px] text-[#2a99c9] mb-2 uppercase tracking-widest">_Mensaje_Brief</label>
-                <textarea rows="4" name="message" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white font-['Inter'] text-sm focus:border-[#2a99c9] outline-none transition-all"></textarea>
+                <label class="block font-['Orbitron'] text-[10px] text-bits mb-2 uppercase tracking-widest">_Mensaje_Brief</label>
+                <textarea rows="4" name="message" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white font-['Inter'] text-sm focus:border-bits outline-none transition-all"></textarea>
               </div>
-              <button type="submit" id="submit-btn" class="w-full bg-[#e9691e] py-4 rounded-xl font-['Orbitron'] text-xs font-bold text-white uppercase tracking-[0.2em] hover:bg-[#d8581a] transition-all shadow-lg shadow-[#e9691e]/20">
+              <button type="submit" id="submit-btn" class="w-full bg-bots py-4 rounded-xl font-['Orbitron'] text-xs font-bold text-white uppercase tracking-[0.2em] hover:bg-[#d8581a] transition-all shadow-lg shadow-bots/20">
                 Transmitir Mensaje
               </button>
               <p id="status" class="text-[10px] font-['Fira+Code'] text-center mt-2 hidden"></p>
@@ -539,7 +539,7 @@ const latestInsights = posts.slice(0, 3);
     status.innerText = ">_ INICIANDO_PROTOCOLO_UPLINK";
 
     const data = new FormData(form);
-    
+
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -549,7 +549,7 @@ const latestInsights = posts.slice(0, 3);
       if (response.ok) {
         status.className = "text-[10px] font-['Fira+Code'] text-center mt-4 text-green-500";
         status.innerText = ">_ ÉXITO: SEÑAL_RECIBIDA_EN_GEEKEANDO_NODE";
-        
+
         setTimeout(() => {
           window.location.href = "/gracias";
         }, 1500);
@@ -571,7 +571,7 @@ const latestInsights = posts.slice(0, 3);
     const user = "contacto";
     const domain = "pedrocarranza.com";
     const email = `${user}@${domain}`;
-    
+
     const trigger = document.getElementById('contact-email-trigger');
     const text = document.getElementById('contact-email-text');
     const status = document.getElementById('contact-email-status');
