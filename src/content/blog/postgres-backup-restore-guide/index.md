@@ -3,8 +3,8 @@ title: 'Cómo hacer copias de seguridad y restaurar una base de datos PostgreSQL
 pubDate: '2024-12-16'
 description: 'Una guía completa y práctica sobre cómo realizar copias de seguridad y restaurar bases de datos en PostgreSQL. Este artículo cubre los métodos más comunes y esenciales para proteger y recuperar datos, incluyendo técnicas usando pg_dump, pg_dumpall, pg_restore y psql. Ideal para desarrolladores y administradores de bases de datos que buscan comprender las estrategias de respaldo de datos en entornos PostgreSQL.'
 author: "Pedro Carranza"
-heroImage: "./postgres-backup-restore-guide.png"
-cover_image: "./postgres-backup-restore-guide.png"
+heroImage: "./postgres-backup-restore-guide.jpg"
+cover_image: "./postgres-backup-restore-guide.jpg"
 published: false
 tags: ["PostgreSQL", "backup", "restore","DataBase"]
 ---

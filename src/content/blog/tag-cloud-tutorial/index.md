@@ -7,8 +7,8 @@ description: >-
 
   En este tutorial, aprenderás a diseñar nubes de etiquetas con HTML y CSS, desde su estructura básica hasta efectos de hover sofisticados.
 author: "Pedro Carranza"
-heroImage: "./tag-cloud-tutorial.png"
-cover_image: "./tag-cloud-tutorial.png"
+heroImage: "./tag-cloud-tutorial.jpg"
+cover_image: "./tag-cloud-tutorial.jpg"
 published: false
 tags: ["HTML", "CSS", "WebDesign", "frontend"]
 ---

@@ -7,8 +7,8 @@ description: >-
 
   Aprende a crear layouts complejos que se adaptan a distintos tamaños de pantalla sin cálculos extensos ni múltiples media queries.
 author: "Pedro Carranza"
-heroImage: "./flexbox-guia-completa-diseno-responsive.png"
-cover_image: "./flexbox-guia-completa-diseno-responsive.png"
+heroImage: "./flexbox-guia-completa-diseno-responsive.jpg"
+cover_image: "./flexbox-guia-completa-diseno-responsive.jpg"
 published: false
 tags: ["FlexBox", "CSS","frontend","desarrollo", "responsive", "WebDesign","Responsive Design"]
 ---

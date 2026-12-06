@@ -3,8 +3,8 @@ title: 'Menú de Navegación Moderno con Efectos de Hover y Iconos'
 pubDate: '2024-12-17'
 description: 'En el ecosistema digital actual, la navegación de un sitio web es mucho más que una simple lista de enlaces. Es la puerta de entrada a la experiencia del usuario, el mapa que guía a los visitantes a través del contenido y la personalidad visual de tu marca. Los menús de navegación modernos no son solo funcionales, son una declaración de diseño, interactividad y usabilidad.'
 author: "Pedro Carranza"
-heroImage: "./menu-navegacion-html-css-hover-efectos.png"
-cover_image: "./menu-navegacion-html-css-hover-efectos.png"
+heroImage: "./menu-navegacion-html-css-hover-efectos.jpg"
+cover_image: "./menu-navegacion-html-css-hover-efectos.jpg"
 published: false
 tags: [ "desarrollo", "WebDesign","frontend","CSS","HTML"]
 ---
