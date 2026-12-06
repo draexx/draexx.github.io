@@ -4,9 +4,9 @@ pubDate: 2025-12-14
 description: "Cómo construir puentes funcionales entre el código antiguo y la automatización moderna sin arriesgar la estabilidad del negocio."
 author: "Pedro Carranza"
 tags: ["legacy", "ai", "architecture"]
-heroImage: "./portada.jpg"
+heroImage: "./portada.png"
 # Dev.to specific fields
-cover_image: "./portada.jpg"
+cover_image: "./portada.png"
 published: false
 ---
 
