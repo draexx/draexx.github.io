@@ -474,6 +474,7 @@ const latestInsights = posts.slice(0, 3);
                 <label class="block font-['Orbitron'] text-[10px] text-bits mb-2 uppercase tracking-widest">_Mensaje_Brief</label>
                 <textarea rows="4" name="message" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white font-['Inter'] text-sm focus:border-bits outline-none transition-all"></textarea>
               </div>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAACLE0Lhd2nE95DAs" data-theme="dark"></div>
               <button type="submit" id="submit-btn" class="w-full bg-bots py-4 rounded-xl font-['Orbitron'] text-xs font-bold text-white uppercase tracking-[0.2em] hover:bg-[#d8581a] transition-all shadow-lg shadow-bots/20">
                 Transmitir Mensaje
               </button>
@@ -498,6 +499,7 @@ const latestInsights = posts.slice(0, 3);
     }
   </style>
 </Layout>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>
 <script is:inline>
   function setupLabCarousel() {
     const carousel = document.getElementById('lab-carousel');
