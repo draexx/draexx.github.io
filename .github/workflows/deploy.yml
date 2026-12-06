@@ -63,62 +63,10 @@ jobs:
           fetch-depth: 0 # Necesario para que la acción sepa qué cambió
 
       - name: Prepare articles for DEV.to
-        run: |
-          rm -rf devto_dist
-          mkdir -p devto_dist
-          
-          # 1. Definimos las bases
-          # Si tu rama principal es 'main', cambia 'master' por 'main' abajo
-          RAW_BASE="https://raw.githubusercontent.com/${{ github.repository }}/master/src/content/blog"
-          MY_DOMAIN="https://pedrocarranza.com"
-          
-          find src/content/blog -name "*.md" -type f | while read file; do
-            # Obtenemos la carpeta del post
-            folder_path=$(dirname "$file")
-            slug=$(basename "$folder_path")
-            
-            # Si el archivo está en la raíz (no en carpeta), usamos su nombre
-            [ "$slug" == "blog" ] && slug=$(basename "$file" .md)
-            
-            dest_file="devto_dist/${slug}.md"
-            cp "$file" "$dest_file"
-
-            echo "--- PROCESANDO: $slug ---"
-
-            # 2. LIMPIEZA TOTAL DE COVER_IMAGE
-            # Quitamos comillas (") y (') y luego el ./ para dejar solo el nombre del archivo
-            sed -i "/^cover_image:/s/\"//g" "$dest_file"
-            sed -i "/^cover_image:/s/'//g" "$dest_file"
-            sed -i "s|^cover_image: \./|cover_image: |g" "$dest_file"
-            
-            # Inyectamos la URL Raw de GitHub (Sin comillas)
-            sed -i "s|^cover_image: |cover_image: ${RAW_BASE}/${slug}/|g" "$dest_file"
-
-            # 3. CANONICAL URL (Tu dominio personalizado)
-            # Insertamos la URL limpia en la línea 2
-            sed -i "2i canonical_url: ${MY_DOMAIN}/blog/${slug}/" "$dest_file"
-
-            # 4. LIMPIEZA DE FRONTMATTER (Astro -> Dev.to)
-            sed -i '/^heroImage:/d; /^pubDate:/d; /^author:/d' "$dest_file"
-            
-            # Limpiar tags (quitar corchetes y comillas)
-            sed -i '/^tags:/s/\[//g; /^tags:/s/\]//g; /^tags:/s/"//g; /^tags:/s/'\''//g' "$dest_file"
-            
-            # Título: Quitamos comillas previas y ponemos comillas dobles limpias
-            sed -i '/^title:/s/"//g' "$dest_file"
-            sed -i 's/^title: \(.*\)/title: "\1"/' "$dest_file"
-            
-            # Forzar published: false para que entren como borradores
-            if grep -q "^published:" "$dest_file"; then
-              sed -i 's/^published: .*/published: false/' "$dest_file"
-            else
-              sed -i "3i published: false" "$dest_file"
-            fi
-
-            # DEBUG para el log de la Action
-            echo "Canónica: $(grep 'canonical_url:' "$dest_file")"
-            echo "Imagen: $(grep 'cover_image:' "$dest_file")"
-          done
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: node scripts/prepare-devto.mjs
 
       - name: Publish to DEV.to
         run: |
