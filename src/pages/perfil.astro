@@ -18,7 +18,7 @@ interface GithubPinnedRepositoriesResponse {
             pinnedItems?: {
                 nodes: {
                     name: string;
-                    htmlUrl: string;
+                    url: string;
                     homepageUrl: string | null;
                     description: string | null;
                     primaryLanguage: { name: string } | null;
@@ -187,7 +187,7 @@ try {
                             nodes {
                                 ... on Repository {
                                     name
-                                    htmlUrl
+                                    url
                                     homepageUrl
                                     description
                                     primaryLanguage { name }
@@ -216,7 +216,7 @@ try {
 
         projects = (result.data?.user?.pinnedItems?.nodes ?? []).map((repository) => ({
             name: repository.name,
-            html_url: repository.htmlUrl,
+            html_url: repository.url,
             homepage: repository.homepageUrl,
             description: repository.description,
             language: repository.primaryLanguage?.name ?? null,
